@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Bhumi, I'm Sorry 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Patrick+Hand&family=Dancing+Script&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(270deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+    background-size: 800% 800%;
+    animation: gradientFlow 20s ease infinite;
+  }
+
+  @keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .card {
+    background: white;
+    padding: 30px;
+    border-radius: 22px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+    text-align: center;
+    position: relative;
+    z-index: 5;
+    animation: fadeIn 1s ease, heartbeat 4s ease-in-out infinite;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.01); }
+  }
+
+  h1, h2 {
+    margin: 15px 0;
+  }
+
+  h1 { color: #e63946; }
+  h2 { color: #f77f00; text-shadow: 0 0 10px #f77f00; }
+
+  p {
+    color: #333;
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  .highlight {
+    color: #ff006e;
+    text-shadow: 0 0 8px #ff6699;
+  }
+
+  .slide { display: none; }
+  .slide.active { display: block; }
+
+  button {
+    margin-top: 20px;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  }
+
+  button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+  }
+
+  .next { background: #6d597a; color: white; }
+  .yes { background: #2a9d8f; color: white; }
+  .no { background: #e63946; color: white; }
+
+  .message {
+    margin-top: 15px;
+    font-weight: bold;
+    display: none;
+  }
+
+  .letter {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 18px;
+    line-height: 1.9;
+    text-align: left;
+    white-space: pre-line;
+    color: #3a3a3a;
+    opacity: 0;
+    transition: opacity 3s ease;
+  }
+
+  .signature {
+    margin-top: 25px;
+    font-family: 'Allura', cursive;
+    font-size: 34px;
+    color: #e63946;
+    text-align: right;
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    animation: floatUp linear forwards;
+    pointer-events: none;
+    opacity: 0.9;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(100vh) scale(0.6); opacity: 1; }
+    to { transform: translateY(-10vh) scale(1.4); opacity: 0; }
+  }
+
+  /* Sparkles */
+  .sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 50%;
+    animation: sparkleFloat 8s linear infinite;
+  }
+
+  @keyframes sparkleFloat {
+    from { transform: translateY(100vh); opacity: 0; }
+    to { transform: translateY(-10vh); opacity: 1; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_3c8b3e5c74.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+  <!-- Slide 1 -->
+  <div class="slide active">
+    <h1>Bhumi 💕</h1>
+    <p>
+      I regret everything I did in the past. I just want to make every day as <span class="highlight">10th November ✨</span>, showing you my love every moment I can.
+    </p>
+    <button class="next" onclick="nextSlide()">Tap to begin 💖</button>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide">
+    <h2>My Promise</h2>
+    <p>
+      I wanna give you all the love that is in me. I want every day to remind you how precious you are.
+    </p>
+    <button class="next" onclick="nextSlide()">Next</button>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide">
+    <h2>Every Heartbeat</h2>
+    <p>
+      Bhumi, every time I think of you, my heart feels full 💖.
+    </p>
+    <button class="next" onclick="nextSlide()">Next</button>
+  </div>
+
+  <!-- Slide 4: Forgiveness -->
+  <div class="slide">
+    <h1>Can You Forgive Me?</h1>
+    <p>
+      Not now if it’s too soon, but maybe one day.
+    </p>
+    <button class="yes" onclick="forgive()">Yes 🤍</button>
+    <button class="no" onclick="notYet()">Not yet 💔</button>
+    <div id="response" class="message"></div>
+  </div>
+
+  <!-- Slide 5: Letter -->
+  <div class="slide">
+    <h1>A Letter From My Heart</h1>
+    <div class="letter" id="finalLetter">
+Bhumi I am learning.
+I am listening.
+I am trying to be better.
+
+I will love you till the sun turns into ashes 🌅❤️
+    </div>
+    <div class="signature">— Always yours</div>
+    <button class="next" onclick="endExperience()">Close 🤍</button>
+  </div>
+
+</div>
+
+<script>
+  const slides = document.querySelectorAll(".slide");
+  let currentSlide = 0;
+
+  function playMusic() {
+    document.getElementById("bgMusic").play().catch(()=>{});
+  }
+
+  function nextSlide() {
+    playMusic();
+    slides[currentSlide].classList.remove("active");
+    currentSlide++;
+    if(currentSlide >= slides.length) currentSlide = slides.length - 1;
+    slides[currentSlide].classList.add("active");
+
+    if(currentSlide === slides.length - 1) {
+      // fade in the final letter
+      setTimeout(() => {
+        document.getElementById("finalLetter").style.opacity = 1;
+      }, 500);
+    }
+  }
+
+  function forgive() {
+    burstHearts();
+    const msg = document.getElementById("response");
+    msg.style.display = "block";
+    msg.style.color = "#2a9d8f";
+    msg.innerText = "Thank you 🤍";
+    setTimeout(nextSlide, 1500);
+  }
+
+  function notYet() {
+    const msg = document.getElementById("response");
+    msg.style.display = "block";
+    msg.style.color = "#e63946";
+    msg.innerText = "I understand 💔";
+    setTimeout(nextSlide, 1500);
+  }
+
+  function endExperience() {
+    document.querySelector(".card").innerHTML = `
+      <h1 style="color:#2a9d8f;">Thank you for being here 🤍</h1>
+      <p>Whatever you feel is okay.</p>
+    `;
+  }
+
+  const hearts = ["💖","💕","💗","🤍"];
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = hearts[Math.floor(Math.random()*hearts.length)];
+    heart.style.left = Math.random()*100+"vw";
+    heart.style.fontSize = Math.random()*24+18+"px";
+    heart.style.animationDuration = Math.random()*3+5+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),8000);
+  }
+
+  function burstHearts() {
+    for(let i=0;i<25;i++) createHeart();
+  }
+
+  function createSparkle() {
+    const s = document.createElement("div");
+    s.className = "sparkle";
+    s.style.left = Math.random()*100+"vw";
+    s.style.animationDuration = Math.random()*5+6+"s";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),8000);
+  }
+
+  setInterval(createHeart, 500);
+  setInterval(createSparkle, 400);
+
+</script>
+
+</body>
+</html>
